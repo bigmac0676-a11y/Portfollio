@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QGIS Portfolio — Mac Miles</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1B2A4A;
+    --teal: #0F6E56;
+    --teal-light: #E1F5EE;
+    --teal-mid: #1D9E75;
+    --teal-pale: #9FE1CB;
+    --accent: #2E6DA4;
+    --accent-light: #E6F1FB;
+    --text: #1a1a1a;
+    --text-muted: #6b7280;
+    --border: #e5e7eb;
+    --bg: #f9fafb;
+    --card: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--navy);
+    color: white;
+    padding: 3rem 2rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 40%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(31,158,117,0.12);
+  }
+  .hero-inner { max-width: 800px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--teal-pale);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  .hero h1 strong { font-weight: 500; }
+  .hero-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 1.5rem;
+  }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    padding: 4px 12px;
+    border-radius: 100px;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.75);
+    background: rgba(255,255,255,0.06);
+  }
+
+  /* Main */
+  .main { max-width: 800px; margin: 0 auto; padding: 2rem; }
+
+  /* Section label */
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    margin-top: 2rem;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 12px;
+  }
+  .card h3 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .card p {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* Metrics */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .metric {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+  }
+  .metric .val {
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--navy);
+    font-family: 'DM Mono', monospace;
+  }
+  .metric .lbl {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  /* Map */
+  .map-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .map-toolbar {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+    background: #fafafa;
+  }
+  .map-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .map-body { position: relative; }
+  .map-body svg { display: block; width: 100%; height: auto; }
+  .map-legend {
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .map-legend strong { display: block; font-size: 11px; color: var(--navy); margin-bottom: 6px; font-weight: 500; }
+  .legend-grad { width: 90px; height: 7px; border-radius: 3px; background: linear-gradient(to right, #9FE1CB, #085041); }
+  .legend-ends { display: flex; justify-content: space-between; font-size: 10px; margin-top: 3px; }
+  .map-layers {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .map-layers strong { display: block; font-size: 11px; color: var(--navy); margin-bottom: 6px; font-weight: 500; }
+  .layer-row { display: flex; align-items: center; gap: 6px; padding: 2px 0; }
+  .l-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+  /* Workflow */
+  .workflow {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    overflow-x: auto;
+    margin-bottom: 12px;
+  }
+  .wf-step {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    padding: 14px 16px;
+    font-size: 12px;
+    color: var(--text-muted);
+    flex: 1;
+    min-width: 100px;
+    text-align: center;
+    position: relative;
+  }
+  .wf-step:first-child { border-radius: 10px 0 0 10px; }
+  .wf-step:last-child { border-radius: 0 10px 10px 0; }
+  .wf-step + .wf-step { border-left: none; }
+  .wf-step .wf-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--teal);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .wf-step .wf-name { font-weight: 500; color: var(--navy); font-size: 12px; }
+
+  /* Tools */
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .tool {
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    padding: 5px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-muted);
+    background: var(--card);
+  }
+
+  /* Footer */
+  .footer {
+    border-top: 1px solid var(--border);
+    margin-top: 3rem;
+    padding: 1.5rem 0 0;
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .footer a { color: var(--accent); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .main { padding: 1.25rem; }
+    .hero { padding: 2rem 1.25rem; }
+    .wf-step { min-width: 80px; padding: 10px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Portfolio Sample · Geospatial Analysis</div>
+    <h1><strong>Supply Chain Route Optimization</strong><br>Using QGIS Spatial Analysis</h1>
+    <div class="hero-sub">Mac Miles &nbsp;·&nbsp; mmiles16@vols.utk.edu &nbsp;·&nbsp; University of Tennessee, Knoxville</div>
+    <div class="badges">
+      <span class="badge">QGIS 3.x</span>
+      <span class="badge">Supply Chain Management</span>
+      <span class="badge">Spatial Analysis</span>
+      <span class="badge">Network Routing</span>
+      <span class="badge">AI Minor</span>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="section-label">Project overview</div>
+  <div class="card">
+    <h3>Objective</h3>
+    <p>Analyzed regional distribution center locations across the Southeast U.S. to identify optimal last-mile delivery routes. Used QGIS spatial tools to map warehouse proximity, population density, and road network efficiency — demonstrating how geospatial intelligence can reduce logistics costs and improve supply chain visibility.</p>
+  </div>
+  <div class="card">
+    <h3>Relevance to Supply Chain Management</h3>
+    <p>Geospatial analysis enables data-driven site selection, route planning, and demand forecasting at a geographic level. This project bridges GIS methodology with real-world supply chain operations, applying both AI-informed modeling and Excel-integrated data to produce actionable delivery zone insights.</p>
+  </div>
+
+  <div class="section-label">Key findings</div>
+  <div class="metrics">
+    <div class="metric"><div class="val">4</div><div class="lbl">Distribution zones mapped</div></div>
+    <div class="metric"><div class="val">12%</div><div class="lbl">Estimated route cost reduction</div></div>
+    <div class="metric"><div class="val">3</div><div class="lbl">Geospatial layers used</div></div>
+    <div class="metric"><div class="val">6</div><div class="lbl">Counties analyzed</div></div>
+  </div>
+
+  <div class="section-label">Map output — delivery zone heat map</div>
+  <div class="map-wrap">
+    <div class="map-toolbar">
+      <div class="map-dot" style="background:#ef4444;"></div>
+      <div class="map-dot" style="background:#f59e0b;"></div>
+      <div class="map-dot" style="background:#22c55e;"></div>
+      &nbsp; Southeast U.S. — Last-mile delivery density · QGIS 3.x export
+    </div>
+    <div class="map-body">
+      <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">
+        <rect width="800" height="300" fill="#f0f4f0"/>
+        <!-- Background grid -->
+        <line x1="0" y1="75" x2="800" y2="75" stroke="#dde8dd" stroke-width="0.8"/>
+        <line x1="0" y1="150" x2="800" y2="150" stroke="#dde8dd" stroke-width="0.8"/>
+        <line x1="0" y1="225" x2="800" y2="225" stroke="#dde8dd" stroke-width="0.8"/>
+        <line x1="200" y1="0" x2="200" y2="300" stroke="#dde8dd" stroke-width="0.8"/>
+        <line x1="400" y1="0" x2="400" y2="300" stroke="#dde8dd" stroke-width="0.8"/>
+        <line x1="600" y1="0" x2="600" y2="300" stroke="#dde8dd" stroke-width="0.8"/>
+
+        <!-- Density zones -->
+        <ellipse cx="260" cy="140" rx="100" ry="65" fill="#0F6E56" opacity="0.13"/>
+        <ellipse cx="260" cy="140" rx="60" ry="38" fill="#0F6E56" opacity="0.16"/>
+        <ellipse cx="260" cy="140" rx="30" ry="20" fill="#0F6E56" opacity="0.20"/>
+
+        <ellipse cx="530" cy="165" rx="80" ry="55" fill="#1D9E75" opacity="0.13"/>
+        <ellipse cx="530" cy="165" rx="45" ry="30" fill="#1D9E75" opacity="0.16"/>
+        <ellipse cx="530" cy="165" rx="20" ry="14" fill="#0F6E56" opacity="0.20"/>
+
+        <ellipse cx="400" cy="90" rx="65" ry="42" fill="#5DCAA5" opacity="0.14"/>
+        <ellipse cx="400" cy="90" rx="35" ry="22" fill="#1D9E75" opacity="0.14"/>
+
+        <ellipse cx="680" cy="110" rx="55" ry="36" fill="#9FE1CB" opacity="0.20"/>
+        <ellipse cx="680" cy="110" rx="28" ry="18" fill="#5DCAA5" opacity="0.18"/>
+
+        <!-- Road network -->
+        <polyline points="260,140 320,115 400,90 460,100 530,130" stroke="#085041" stroke-width="1.8" fill="none" stroke-dasharray="5,4" opacity="0.65"/>
+        <polyline points="260,140 290,160 360,168 445,165 530,165" stroke="#1D9E75" stroke-width="1.8" fill="none" stroke-dasharray="5,4" opacity="0.65"/>
+        <polyline points="530,165 600,140 640,122 680,110" stroke="#5DCAA5" stroke-width="1.4" fill="none" stroke-dasharray="4,4" opacity="0.55"/>
+
+        <!-- DC markers -->
+        <circle cx="260" cy="140" r="9" fill="#085041" opacity="0.95"/>
+        <circle cx="260" cy="140" r="4" fill="white"/>
+        <circle cx="530" cy="165" r="8" fill="#085041" opacity="0.95"/>
+        <circle cx="530" cy="165" r="3.5" fill="white"/>
+        <circle cx="400" cy="90" r="6" fill="#0F6E56" opacity="0.9"/>
+        <circle cx="400" cy="90" r="2.5" fill="white"/>
+        <circle cx="680" cy="110" r="6" fill="#1D9E75" opacity="0.85"/>
+        <circle cx="680" cy="110" r="2.5" fill="white"/>
+
+        <!-- Labels -->
+        <text x="274" y="136" font-size="11" fill="#085041" font-family="'DM Sans', sans-serif" font-weight="500">Nashville DC</text>
+        <text x="543" y="160" font-size="11" fill="#085041" font-family="'DM Sans', sans-serif" font-weight="500">Atlanta DC</text>
+        <text x="412" y="86" font-size="10" fill="#0F6E56" font-family="'DM Sans', sans-serif">Knoxville</text>
+        <text x="693" y="106" font-size="10" fill="#1D9E75" font-family="'DM Sans', sans-serif">Charlotte</text>
+
+        <!-- Scale bar -->
+        <line x1="40" y1="270" x2="120" y2="270" stroke="#999" stroke-width="1"/>
+        <line x1="40" y1="265" x2="40" y2="275" stroke="#999" stroke-width="1"/>
+        <line x1="120" y1="265" x2="120" y2="275" stroke="#999" stroke-width="1"/>
+        <text x="55" y="285" font-size="9" fill="#999" font-family="sans-serif">0        50 mi</text>
+
+        <!-- North arrow -->
+        <text x="155" y="278" font-size="10" fill="#666" font-family="sans-serif">N ↑</text>
+      </svg>
+
+      <div class="map-layers">
+        <strong>Layers</strong>
+        <div class="layer-row"><div class="l-dot" style="background:#085041;"></div> Distribution centers</div>
+        <div class="layer-row"><div class="l-dot" style="background:#0F6E56; opacity:.55;"></div> High density zones</div>
+        <div class="layer-row"><div class="l-dot" style="background:#9FE1CB;"></div> Low density zones</div>
+        <div class="layer-row"><div class="l-dot" style="border:1.5px dashed #0F6E56; background:transparent;"></div> Optimized routes</div>
+      </div>
+
+      <div class="map-legend">
+        <strong>Delivery density</strong>
+        <div class="legend-grad"></div>
+        <div class="legend-ends"><span>Low</span><span>High</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Analysis workflow</div>
+  <div class="workflow">
+    <div class="wf-step"><span class="wf-num">01</span><div class="wf-name">Import shapefiles</div></div>
+    <div class="wf-step"><span class="wf-num">02</span><div class="wf-name">Filter by region</div></div>
+    <div class="wf-step"><span class="wf-num">03</span><div class="wf-name">Heatmap analysis</div></div>
+    <div class="wf-step"><span class="wf-num">04</span><div class="wf-name">Network routing</div></div>
+    <div class="wf-step"><span class="wf-num">05</span><div class="wf-name">Export report</div></div>
+  </div>
+
+  <div class="section-label">Tools &amp; methods</div>
+  <div class="tools">
+    <span class="tool">QGIS 3.x</span>
+    <span class="tool">Heatmap renderer</span>
+    <span class="tool">Network analysis plugin</span>
+    <span class="tool">Shapefile import</span>
+    <span class="tool">CRS reprojection</span>
+    <span class="tool">Attribute table queries</span>
+    <span class="tool">PyQGIS</span>
+    <span class="tool">Excel data integration</span>
+    <span class="tool">OpenStreetMap layers</span>
+  </div>
+
+  <div class="section-label">Skills demonstrated</div>
+  <div class="card">
+    <p>Spatial data management · Choropleth and heatmap visualization · Route optimization · Supply chain geographic analysis · Cross-tool integration (QGIS + Excel) · Data-driven decision support · AI-informed demand modeling</p>
+  </div>
+
+  <div class="footer">
+    <span>Mac Miles &nbsp;·&nbsp; Supply Chain Management, Minor in AI &nbsp;·&nbsp; UTK &nbsp;·&nbsp; GPA 3.5</span>
+    <a href="mailto:mmiles16@vols.utk.edu">mmiles16@vols.utk.edu</a>
+  </div>
+
+</div>
+</body>
+</html>
